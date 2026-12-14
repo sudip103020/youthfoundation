@@ -475,6 +475,23 @@ const Donation = () => {
       );
     });
 
+    // Sort Report: Highest Donation to Lowest
+const sortedReportDonations = [...filteredDonations].sort(
+  (a, b) => {
+    const amountA =
+      a.donationType === "Cash"
+        ? Number(String(a.amount || "0").replace(/,/g, ""))
+        : 0;
+
+    const amountB =
+      b.donationType === "Cash"
+        ? Number(String(b.amount || "0").replace(/,/g, ""))
+        : 0;
+
+    return amountB - amountA;
+  }
+);
+
   // ===============================
   // TOTAL CASH DONATION
   // ===============================
@@ -935,7 +952,7 @@ const Donation = () => {
 
               <tbody>
 
-                {filteredDonations.length === 0 ? (
+                {sortedReportDonations.length === 0 ? (
 
                   <tr>
                     <td
@@ -944,11 +961,11 @@ const Donation = () => {
                     >
                       No Donation Found
                     </td>
-                  </tr>
+                  </tr> 
 
                 ) : (
 
-                  filteredDonations.map(
+                  sortedReportDonations.map(
                     (item, index) => (
 
                       <tr key={item.id}>
@@ -1605,7 +1622,7 @@ const Donation = () => {
 
                         <tbody>
 
-                          {filteredDonations.length ===
+                          {sortedReportDonations.length ===
                           0 ? (
 
                             <tr>
@@ -1628,7 +1645,7 @@ const Donation = () => {
 
                           ) : (
 
-                            filteredDonations.map(
+                            sortedReportDonations.map(
                               (
                                 item,
                                 index

@@ -1,5 +1,5 @@
 import { Col, Container, Row } from "react-bootstrap";
-import { useTranslation } from "react-i18next";
+import {  Trans, useTranslation } from "react-i18next";
 
 const Hero = () => {
   const { t } = useTranslation();
@@ -12,40 +12,81 @@ const Hero = () => {
           {/* ================= LEFT CONTENT ================= */}
           <Col xs={12} lg={6}>
 
-            {/* Introduction */}
-            <div className="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
+         <div className="bg-white p-3 p-md-4 rounded shadow-sm mb-4">
               <p
                 className="lead mb-0"
                 style={{
-                  fontSize: "clamp(0.9rem, 1.5vw, 1rem)",
+                  fontSize: "clamp(0.9rem, 1.5vw, .9rem)",
                   textAlign: "justify",
-                  lineHeight: "1.7",
+                  lineHeight: "1.6",
                 }}
               >
-                <span className="text-success fw-semibold">
-                  {t("foundationName")}
-                </span>{" "}
-                {t("heroDescription")}
+                <Trans
+                  i18nKey="heroDescriptionFull"
+                  components={{
+                    highlight: <strong className="text-success" />,
+                  }}
+                />
               </p>
+            
             </div>
 
             {/* Mission & Vision */}
-            <div className="bg-white p-3 p-md-4 rounded shadow-sm">
-              <h4 className="text-success fw-bold mb-3">
-                {t("missionVision")}
-              </h4>
+         <div className="bg-white p-3 p-md-4 rounded shadow-sm">
 
-              <p
-                className="lead mb-0"
-                style={{
-                  fontSize: "clamp(0.9rem, 1.5vw, 1rem)",
-                  textAlign: "justify",
-                  lineHeight: "1.7",
-                }}
-              >
-                {t("heroMission")}
-              </p>
-            </div>
+  {/* Mission */}
+  <div className="d-flex align-items-start gap-3 mb-4">
+    <div className="text-success fs-3">
+      <i className="bi bi-bullseye"></i>
+    </div>
+
+    <div>
+      <h6 className="text-success fw-bold mb-2">
+        {t("ourMission")}
+      </h6>
+
+      <p
+        className="mb-0"
+        style={{
+          fontSize: "clamp(0.9rem, 1.5vw, .9rem)", 
+          textAlign: "justify",
+          lineHeight: "1.6",
+        }}
+      >
+        {t("heroMission")}
+      </p>
+    </div>
+  </div>
+
+  <hr className="text-secondary opacity-25" />
+
+  {/* Vision */}
+  <div className="d-flex align-items-start gap-3">
+    <div className="text-success fs-3">
+      <i className="bi bi-eye"></i>
+    </div>
+
+    <div>
+      <h6 className="text-success fw-bold mb-2">
+        {t("ourVision")} 
+      </h6>
+
+      <p
+        className="mb-0"
+        style={{
+          fontSize: "clamp(0.9rem, 1.5vw, .9rem)",
+          textAlign: "justify",
+          lineHeight: "1.6",
+        }}
+      >
+        {t("heroVision")}
+      </p>
+    </div>
+  </div>
+
+</div>
+
+            
 
           </Col>
 
@@ -53,7 +94,7 @@ const Hero = () => {
           <Col xs={12} lg={6}>
             <div className="text-center">
               <img
-                src="/banner.png"
+                src="/banner1.jpg"
                 alt={t("foundationName")}
                 className="img-fluid rounded-4 shadow"
                 style={{

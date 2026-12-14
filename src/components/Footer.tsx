@@ -104,8 +104,8 @@ const Footer = () => {
 
               <div className="footer-quick-links">
 
-                <a href="/about">
-                  {t("about")}
+                <a href="/membership-policy">
+                  {t("membershipPolicy")}
                 </a>
 
                 <a href="/donors">

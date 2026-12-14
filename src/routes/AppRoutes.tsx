@@ -29,6 +29,7 @@ import EmergencyNumbers from "../admin/EmergencyNumbers";
 import EmergencyNumberspublic from "../pages/EmergencyNumbers";
 import Bikaspayment from "../pages/bikaspayment";
 import OurVillage from "../pages/OurVillage";
+import MembershipPolicy from "../pages/MembershipPolicy";
 
 const AppRoutes = () => {
   return (
@@ -53,6 +54,11 @@ const AppRoutes = () => {
   <Route path="/emergency" element={<EmergencyNumberspublic />} />
    <Route path="/bikaspayment" element={<Bikaspayment />} />
     <Route path="/ourvillage" element={<OurVillage />} />
+    <Route
+  path="/membership-policy"
+  element={<MembershipPolicy/>}
+/>
+
 </Route>
 
 

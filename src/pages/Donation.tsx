@@ -130,14 +130,14 @@ const Donation = () => {
                   </strong>
                   <br />
 
-                  01303764484
+                  01738126875
 
                   <Button
                     size="sm"
                     variant="outline-primary"
                     className="ms-2"
                     onClick={() =>
-                      copyText("01303764484")
+                      copyText("01738126875")
                     }
                   >
                     {t("copy")}

@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
-const BKASH_NUMBER = "01303764484";
+const BKASH_NUMBER = "01738126875"; // Replace with your actual bKash number
 
 const DonorsList = () => {
   const { t } = useTranslation();

@@ -15,6 +15,7 @@
     "aos": "^2.3.4",
     "axios": "^1.19.0",
     "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.2",
     "firebase": "^12.17.0",
     "html2canvas": "^1.4.1",
     "i18next": "^26.4.2",
