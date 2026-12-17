@@ -13,6 +13,7 @@ const en = {
     bloodBank: "Blood Bank",
     ourVillage: "Our Village",
     ourVillageDescription: "Explore Badokhali village, important places, and our community services at a glance.",
+     feedbackshow:"All Opinions",
 //map
 
 mapAll: "All",
@@ -255,7 +256,6 @@ heading: "Policies & Code of Conduct",
       points: [
         "Members must demonstrate honesty, dedication, and responsibility in all organizational activities.",
         "Members must protect the reputation, assets, and interests of the organization.",
-        "Members should contribute to tree plantation, road maintenance, streetlight installation, education, healthcare, and humanitarian initiatives.",
         "Members must treat fellow members and the general public with respect.",
       ],
     },

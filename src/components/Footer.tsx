@@ -13,13 +13,7 @@ import {
   FaEye,
 } from "react-icons/fa";
 
-import {
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  increment,
-} from "firebase/firestore";
+import { doc, getDoc, setDoc, updateDoc, increment } from "firebase/firestore";
 
 import { db } from "../firebase/firebase";
 
@@ -31,23 +25,14 @@ const Footer = () => {
   useEffect(() => {
     const updateUniqueVisitor = async () => {
       try {
-        let visitorId = localStorage.getItem(
-          "byf_visitor_id"
-        );
+        let visitorId = localStorage.getItem("byf_visitor_id");
 
-        const visitorRef = doc(
-          db,
-          "siteStats",
-          "visitors"
-        );
+        const visitorRef = doc(db, "siteStats", "visitors");
 
         if (!visitorId) {
           visitorId = crypto.randomUUID();
 
-          localStorage.setItem(
-            "byf_visitor_id",
-            visitorId
-          );
+          localStorage.setItem("byf_visitor_id", visitorId);
 
           const snapshot = await getDoc(visitorRef);
 
@@ -56,9 +41,7 @@ const Footer = () => {
               count: increment(1),
             });
 
-            setVisitorCount(
-              Number(snapshot.data().count || 0) + 1
-            );
+            setVisitorCount(Number(snapshot.data().count || 0) + 1);
           } else {
             await setDoc(visitorRef, {
               count: 1,
@@ -70,16 +53,11 @@ const Footer = () => {
           const snapshot = await getDoc(visitorRef);
 
           if (snapshot.exists()) {
-            setVisitorCount(
-              Number(snapshot.data().count || 0)
-            );
+            setVisitorCount(Number(snapshot.data().count || 0));
           }
         }
       } catch (error) {
-        console.error(
-          "Unique visitor error:",
-          error
-        );
+        console.error("Unique visitor error:", error);
       }
     };
 
@@ -89,85 +67,48 @@ const Footer = () => {
   return (
     <>
       <footer className="footer">
-
         <Container>
-
           <Row className="gy-3">
-
             {/* ================= QUICK LINKS ================= */}
 
             <Col lg={4} md={4} sm={12}>
-
-              <h5 className="footer-title">
-                {t("quickLinks")}
-              </h5>
+              <h5 className="footer-title">{t("quickLinks")}</h5>
 
               <div className="footer-quick-links">
+                <a href="/membership-policy">{t("membershipPolicy")}</a>
 
-                <a href="/membership-policy">
-                  {t("membershipPolicy")}
-                </a>
+                <a href="/donors">{t("donors")}</a>
 
-                <a href="/donors">
-                  {t("donors")}
-                </a>
+                <a href="/activities">{t("activities")}</a>
 
-                <a href="/activities">
-                 {t("activities")}
-                </a>
+                <a href="/medical">{t("bloodBank")}</a>
 
-                <a href="/medical">
-                  {t("bloodBank")}
-                </a>
+                <a href="/emergency">{t("emergency")}</a>
 
-                <a href="/emergency">
-                  {t("emergency")}
-                </a>
+                <a href="/bikaspayment">{t("donateNow")}</a>
 
-                <a  href="/bikaspayment">
-                 {t("donateNow")}
-                
-            
-            
-           
-         
-                </a>
-
+                <a href="/gunijon-opinions">{t("feedbackshow")}</a>
               </div>
-
             </Col>
 
             {/* ================= CONTACT ================= */}
 
             <Col lg={5} md={5} sm={12}>
-
-              <h5 className="footer-title">
-                {t("contactInfo")}
-              </h5>
+              <h5 className="footer-title">{t("contactInfo")}</h5>
 
               <p>
                 <FaPhoneAlt />{" "}
-
-                <a
-                  href="tel:+8801738126875"
-                  className="text-decoration-none"
-                >
+                <a href="tel:+8801738126875" className="text-decoration-none">
                   +8801738126875
                 </a>
-
                 ,{" "}
-
-                <a
-                  href="tel:+8801714597343"
-                  className="text-decoration-none"
-                >
+                <a href="tel:+8801714597343" className="text-decoration-none">
                   +8801714597343
                 </a>
               </p>
 
               <p>
                 <FaEnvelope />{" "}
-
                 <a
                   href="mailto:badokhaliyouthfoundation@gmail.com"
                   className="text-decoration-none"
@@ -177,22 +118,16 @@ const Footer = () => {
               </p>
 
               <p>
-                <FaMapMarkerAlt />{" "}
-                {t("address")}
+                <FaMapMarkerAlt /> {t("address")}
               </p>
-
             </Col>
 
             {/* ================= SOCIAL ================= */}
 
             <Col lg={3} md={3} sm={12}>
-
-              <h5 className="footer-title">
-                {t("followUs")}
-              </h5>
+              <h5 className="footer-title">{t("followUs")}</h5>
 
               <div className="social-icons">
-
                 {/* Facebook */}
 
                 <a
@@ -228,19 +163,13 @@ const Footer = () => {
 
                 {/* Feedback */}
 
-                <a
-                  href="/feedback"
-                  aria-label={t("feedback")}
-                >
+                <a href="/feedback" aria-label={t("feedback")}>
                   <FaComments />
                 </a>
 
                 {/* Visitor */}
 
-                <div
-                  className="visitor-count"
-                  title={t("visitors")}
-                >
+                <div className="visitor-count" title={t("visitors")}>
                   <FaEye />
 
                   <span
@@ -248,57 +177,32 @@ const Footer = () => {
                       marginLeft: "6px",
                     }}
                   >
-                    <strong>
-                      {visitorCount.toLocaleString()}
-                    </strong>
+                    <strong>{visitorCount.toLocaleString()}</strong>
                   </span>
                 </div>
-
               </div>
-
             </Col>
-
           </Row>
-
         </Container>
-
       </footer>
 
       {/* ================= COPYRIGHT ================= */}
 
-  
+      <div className="copyright">
+        <div>
+          © {t("year")} {t("foundationName")}. {t("allRightsReserved")}
+        </div>
 
+        {/* SMALL ADMIN LINK */}
+        <a href="/admin/login" className="footer-admin-link">
+          Admin Site
+        </a>
 
-<div className="copyright">
-
-  <div>
-    © {t("year")}{" "}
-    {t("foundationName")}.{" "}
-    {t("allRightsReserved")}
-  </div>
-
-  {/* SMALL ADMIN LINK */}
-  <a
-    href="/admin/login"
-    className="footer-admin-link"
-  >
-    Admin Site
-  </a>
-
-  {/* DEVELOPER CREDIT */}
-  <div className="developer-credit">
-    Developed By <strong>Sudip Halder</strong>
-  </div>
-
-</div>
-
-
-
-
-
-
-
-
+        {/* DEVELOPER CREDIT */}
+        <div className="developer-credit">
+          Developed By <strong>Sudip Halder</strong>
+        </div>
+      </div>
     </>
   );
 };

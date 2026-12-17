@@ -1,11 +1,14 @@
 import { Col, Container, Row } from "react-bootstrap";
 import {  Trans, useTranslation } from "react-i18next";
+import UpcomingEvents from "./UpcomingEvents";
 
 const Hero = () => {
   const { t } = useTranslation();
 
   return (
+    
     <section className="py-4 py-lg-5 bg-light">
+       <UpcomingEvents />
       <Container>
         <Row className="align-items-center gy-4 gx-lg-5">
 

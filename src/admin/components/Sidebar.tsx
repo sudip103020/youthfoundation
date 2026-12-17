@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/firebase";
+import { Icon } from "leaflet";
 
 const Sidebar = () => {
   const navigate = useNavigate();
@@ -317,8 +318,31 @@ const Sidebar = () => {
               >
                 🚨 Emergency Numbers
               </NavLink>
-            </li>
-          )}
+            </li> 
+          )} 
+
+            {/* Emergency Numbers */}
+          {(role === "admin") && (
+            <li className="nav-item">
+              <NavLink
+                to="/admin/additionalinfo"
+                onClick={handleMenuClick}
+                className={({ isActive }) =>
+                  `nav-link ${
+                    isActive
+                      ? "bg-primary text-white rounded"
+                      : "text-white"
+                  }`
+                }
+              >
+                <i className="bi bi-info-circle"></i> Additional Info
+              </NavLink>
+            </li> 
+          )} 
+
+          
+ 
+
 
 
           {/* Logout */}
