@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/firebase";
-import { Icon } from "leaflet";
+
 
 const Sidebar = () => {
   const navigate = useNavigate();
